@@ -6,6 +6,7 @@ class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model=Category
         fields=["id","user","name","type"]
+        read_only_fields=["id","user"]
 
 class TransactionSerializer(serializers.ModelSerializer):
     category = CategorySerializer(read_only=True)
@@ -18,9 +19,15 @@ class TransactionSerializer(serializers.ModelSerializer):
     
     class Meta:
         model=Transaction
-        fields=["amount","category","date","description","category_id"]
+        fields=["id","amount","category","date","description","category_id"]
+        read_only_fields = ["id"]
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         request=self.context.get("request")
         if request:
             self.fields["category_id"].queryset=Category.objects.filter(user=request.user)
+
+    def validate_amount(self,value):
+        if value <=0:
+            raise serializers.ValidationError("Transaction must be greater than 0")
+        return value

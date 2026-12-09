@@ -1,8 +1,7 @@
 
-from rest_framework.views import APIView, Response
+from rest_framework.views import APIView
+from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
-from django.db.models import Sum
-
 from services.dashboard_services import get_dashboard_data
 # Create your views here.
 class DashboardView(APIView):

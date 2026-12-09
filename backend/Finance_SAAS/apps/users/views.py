@@ -2,7 +2,7 @@ from django.shortcuts import render
 from rest_framework.generics import CreateAPIView
 from rest_framework.views import APIView, Response
 from .serializers import RegisterSerializer,LoginSerializer
-from accounts.models import User
+from apps.accounts.models import User
 from rest_framework.permissions import AllowAny,IsAuthenticated
 from rest_framework_simplejwt.tokens import RefreshToken
 # Create your views here.

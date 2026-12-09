@@ -2,7 +2,7 @@
 
 from celery import shared_task
 
-from finance.models import Transaction
+from apps.finance.models import Transaction
 
 @shared_task
 def analyze_spending(user_id):

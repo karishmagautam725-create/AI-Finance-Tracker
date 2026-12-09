@@ -1,4 +1,4 @@
-from finance.models import Transaction
+from apps.finance.models import Transaction
 
 
 def create_transaction(user,category,amount,date,description):

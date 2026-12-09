@@ -1,7 +1,7 @@
 
 from rest_framework.viewsets import ModelViewSet
 
-from finance.task import analyze_spending
+from .task import analyze_spending
 from services.budget_services import check_budget
 # from rest_framework import filters
 # from django_filters.rest_framework import DjangoFilterBackend
@@ -15,8 +15,12 @@ from .models import Category, Transaction
 class CategoryViewSet(ModelViewSet):
     
     serializer_class=CategorySerializer
+    permission_classes=[IsAuthenticated]
     def get_queryset(self):
          return Category.objects.filter(user=self.request.user).select_related('user')
+    def perform_create(self,serializer):
+        serializer.data(user=self.request.user)
+
     
 class TransactionViewSet(ModelViewSet):
     
