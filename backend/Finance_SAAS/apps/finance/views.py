@@ -19,7 +19,8 @@ class CategoryViewSet(ModelViewSet):
     def get_queryset(self):
          return Category.objects.filter(user=self.request.user).select_related('user')
     def perform_create(self,serializer):
-        serializer.data(user=self.request.user)
+         serializer.save(user=self.request.user)
+
 
     
 class TransactionViewSet(ModelViewSet):

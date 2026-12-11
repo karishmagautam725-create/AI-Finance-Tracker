@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
 from .models import Category, Transaction
+from services.transaction_services import validate_transaction_balance
 
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
@@ -31,3 +32,9 @@ class TransactionSerializer(serializers.ModelSerializer):
         if value <=0:
             raise serializers.ValidationError("Transaction must be greater than 0")
         return value
+    def validate(self,attrs):
+        user=self.context["request"].user
+        amount=attrs.get("amount",self.instance.amount if self.instance else None)
+        category=attrs.get("category",self.instance.category if self.instance else None)
+        validate_transaction_balance(user=user,amount=amount,category=category,instance=self.instance)
+        return attrs
