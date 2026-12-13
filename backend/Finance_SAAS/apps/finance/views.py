@@ -34,6 +34,8 @@ class TransactionViewSet(ModelViewSet):
     # search_fields=['description']
     def get_queryset(self):
         return Transaction.objects.filter(user=self.request.user).select_related('category')
+
+    
     def perform_create(self,serializer):
         transaction=serializer.save(user=self.request.user)
         analyze_spending.delay(self.request.user.id)
@@ -44,3 +46,4 @@ class TransactionViewSet(ModelViewSet):
         )
         if warning:
             print(warning)
+  

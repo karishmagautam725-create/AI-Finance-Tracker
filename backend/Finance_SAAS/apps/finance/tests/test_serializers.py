@@ -157,3 +157,5 @@ class TransactionSerializerTest(TestCase):
            self.assertEqual( serializer.validated_data.get("amount", income.amount),Decimal("10000.00"))
 
            self.assertEqual(serializer.validated_data.get("category", income.category),self.income_category)
+           self.assertEqual(income.amount, Decimal("10000.00"))
+           self.assertEqual(income.category, self.income_category)
