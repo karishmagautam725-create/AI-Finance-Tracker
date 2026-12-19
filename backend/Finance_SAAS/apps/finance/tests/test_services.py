@@ -147,5 +147,6 @@ class TransactionServiceTest(TestCase):
         projected_balance=validate_transaction_balance(user=self.user,amount=Decimal("5000.00"),category=self.expense_category,instance=expense)
         self.assertEqual(projected_balance,Decimal("5000.00"))
 
+     
 
 

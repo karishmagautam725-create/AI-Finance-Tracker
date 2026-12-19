@@ -8,7 +8,7 @@ from services.budget_services import check_budget
 from .serializers import CategorySerializer, TransactionSerializer
 from rest_framework.permissions import IsAuthenticated
 from .models import Category, Transaction
-
+from django.db import transaction
 
 # Create your views here.
 
@@ -34,16 +34,22 @@ class TransactionViewSet(ModelViewSet):
     # search_fields=['description']
     def get_queryset(self):
         return Transaction.objects.filter(user=self.request.user).select_related('category')
-
+    
+    def create(self,request,*args,**kwargs):
+        response=super().create(request,*args,**kwargs)
+        response.data["warning"] = getattr(self,"_budget_warning",None)
+        return response
     
     def perform_create(self,serializer):
-        transaction=serializer.save(user=self.request.user)
-        analyze_spending.delay(self.request.user.id)
-        warning=check_budget(
+        transactions=serializer.save(user=self.request.user)
+        transaction.on_commit(
+          lambda: analyze_spending.delay(self.request.user.id)
+         )
+       
+        self._budget_warning=check_budget(
              user=self.request.user,
-             category=transaction.category,
-             date=transaction.date,
+             category=transactions.category,
+             date=transactions.date,
         )
-        if warning:
-            print(warning)
+        
   
